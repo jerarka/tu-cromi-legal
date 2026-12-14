@@ -5,8 +5,8 @@ title: Política de Privacidad — Tu Cromi
 
 # Política de Privacidad — Tu Cromi
 
-**Última actualización:** 29 de noviembre de 2026
-**Vigente desde:** 29 de noviembre de 2026
+**Última actualización:** 5 de diciembre de 2026
+**Vigente desde:** 5 de diciembre de 2026
 
 Tu Cromi es una aplicación de transporte público para Santa Cruz de la Sierra,
 Bolivia, desarrollada por Gerald Avalos. Esta política explica qué información
@@ -20,13 +20,14 @@ recientes y, si los creas, hasta diez lugares que nombres tú mismo (como «Casa
 o «Trabajo»). Todos se pueden borrar desde la propia aplicación.
 
 Hay dos excepciones, y las dos están a la vista. La primera: cuando escribes el
-nombre de un lugar o eliges un punto en el mapa, ese texto o esa coordenada se
-envían a un servicio público de mapas (OpenStreetMap) para traducirlo en una
-dirección. La segunda: cuando hay conexión, el mapa se dibuja con teselas de ese
-mismo servicio público, de modo que las peticiones describen qué zona de la
-ciudad estás mirando mientras te desplazas por el plano. Ninguna de las dos está
-vinculada a tu identidad y la aplicación no guarda las respuestas. El detalle
-completo está en la sección «Servicios de mapas».
+nombre de un lugar, eliges un punto en el mapa, o abres una ubicación que otra
+aplicación comparte con Tu Cromi, ese texto o esa coordenada se envían a un
+servicio público de mapas (OpenStreetMap) para traducirlo en una dirección. La
+segunda: cuando hay conexión, el mapa se dibuja con teselas de ese mismo servicio
+público, de modo que las peticiones describen qué zona de la ciudad estás mirando
+mientras te desplazas por el plano. Ninguna de las dos está vinculada a tu
+identidad y la aplicación no guarda las respuestas. El detalle completo está en
+la sección «Servicios de mapas».
 
 ---
 
@@ -111,12 +112,17 @@ detalle y una zona más amplia que el plano incluido. Esa decisión se toma sola
 abrir la aplicación (y al volver a ella tras un rato en segundo plano) y no cambia
 mientras el mapa está en pantalla.
 
-Existen tres tipos de conexión de salida. Ninguna se realiza en segundo plano:
+Existen tres tipos de conexión de salida. Ninguna ocurre mientras la aplicación
+está cerrada: todas se hacen con la aplicación abierta, al abrirla o mientras la
+usas.
 
-1. **Actualización del paquete de datos.** Ocurre únicamente cuando pulsas
-   **Ajustes → Datos sin conexión → Actualizar datos**. Descarga un archivo
-   público con información de transporte desde Cloudflare R2, nuestro proveedor
-   de alojamiento. Es una solicitud HTTPS para obtener un archivo público.
+1. **Paquete de datos.** Al abrir la aplicación y al volver a ella después de un
+   rato en segundo plano se consulta un archivo público de metadatos de pocos
+   kilobytes en Cloudflare R2, nuestro proveedor de alojamiento, para saber si
+   hay una versión más reciente de los datos de transporte. La descarga del
+   paquete completo (alrededor de 30 MB) ocurre únicamente cuando aceptas el
+   aviso que te ofrece actualizarlos o pulsas **Ajustes → Datos sin conexión →
+   Actualizar datos**. Son solicitudes HTTPS para obtener archivos públicos.
 
 2. **Teselas del mapa en línea.** Ocurren mientras mueves o acercas el mapa, y
    una sola petición al abrir la aplicación para comprobar si el servidor de
@@ -160,9 +166,10 @@ Para traducir el nombre de un lugar a un punto del mapa, y un punto del mapa a u
 dirección legible, Tu Cromi consulta **Nominatim**, un servicio público de
 geocodificación de la **OpenStreetMap Foundation**.
 
-La consulta ocurre cuando escribes en el campo de origen o destino (se envía el
-texto, con «Santa Cruz de la Sierra, Bolivia» añadido) y cuando eliges un punto en
-el mapa o confirmas tu ubicación como origen o destino (se envían la latitud y la
+La consulta ocurre cuando escribes en el campo de origen o destino o abres una
+ubicación que otra aplicación comparte con Tu Cromi (se envía el texto, con
+«Santa Cruz de la Sierra, Bolivia» añadido) y cuando eliges un punto en el mapa o
+confirmas tu ubicación como origen o destino (se envían la latitud y la
 longitud). Se envían además los parámetros técnicos de cualquier petición: formato
 de respuesta, límite de resultados, un cuadro delimitador fijo del área de la
 ciudad y el identificador `TuCromiApp/1.0`, todo por HTTPS. **No se envía tu
@@ -187,7 +194,8 @@ dispositivo:
 
 - El paquete de datos de transporte (líneas, recorridos y puntos de transbordo).
 - El plano de la ciudad en formato de mapas sin conexión.
-- Preferencias locales mínimas, como si ocultaste el aviso de sincronización.
+- Preferencias locales mínimas, como si ocultaste el aviso de actualización de
+  datos o de qué versión del paquete ya se te avisó.
 - Una caché de las teselas del mapa en línea, en la carpeta de caché del sistema,
   para no volver a descargarlas. Android puede vaciarla en cualquier momento y se
   elimina al desinstalar la aplicación. No contiene datos personales, aunque las
@@ -223,7 +231,7 @@ personal de ningún usuario y no tiene cuentas.
 | Permiso | Para qué se usa |
 |---------|-----------------|
 | Ubicación (aproximada y precisa) | Mostrar tu posición en el mapa, calcular distancias a pie y proponer tu origen. Opcional. Se procesa en el dispositivo, salvo la coordenada que confirmes como origen o destino, que se envía a los servicios de mapas para obtener la dirección. |
-| Acceso a internet | Descargar actualizaciones del paquete de datos cuando tú lo solicitas, dibujar el mapa con teselas en línea cuando hay conexión y consultar direcciones en el buscador de lugares. Opcional: sin conexión, el resto de la aplicación sigue funcionando. |
+| Acceso a internet | Comprobar al abrir la aplicación si hay una versión más reciente del paquete de datos, descargarla cuando tú la aceptas, dibujar el mapa con teselas en línea cuando hay conexión y consultar direcciones en el buscador de lugares. Opcional: sin conexión, el resto de la aplicación sigue funcionando. |
 | Estado de la red | Decidir al abrir la aplicación si el mapa se dibuja con teselas en línea o con el plano incluido, y adaptar el comportamiento de la actualización y de las consultas según si hay conexión. |
 
 ## 9. Tus derechos y control
